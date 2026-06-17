@@ -1,0 +1,130 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: microservice-financeiro
+  title: Microservice Financeiro
+  description: >
+    API para gestão de operações financeiras e de seguros, incluindo conciliação
+    bancária, processamento de comissões, conformidade fiscal, repasse de faturas
+    e remuneração de unidades.
+  annotations:
+    bitbucket.org/repo-url: https://bitbucket.org/syscorr/microservice-financeiro
+    backstage.io/techdocs-ref: dir:.
+  tags:
+    - python
+    - django
+    - financial
+    - insurance
+    - rest-api
+    - kafka
+    - postgresql
+    - redis
+  links:
+    - url: https://bitbucket.org/syscorr/microservice-financeiro
+      title: Repositório Bitbucket
+      icon: dashboard
+    - url: http://localhost:8000/api/schema/swagger-ui/
+      title: Swagger UI (local)
+      icon: api
+    - url: http://localhost:8000/api/schema/redoc/
+      title: ReDoc (local)
+      icon: api
+spec:
+  type: service
+  lifecycle: Homolog
+  owner: group:default/lojacorr
+  system: sistema-financeiro
+  providesApis:
+    - microservice-financeiro-api
+  dependsOn:
+    - resource:default/postgresql-financeiro
+    - resource:default/mongodb-financeiro
+    - resource:default/redis-financeiro
+    - resource:default/kafka-financeiro
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: microservice-financeiro-api
+  title: Microservice Financeiro REST API
+  description: >
+    API REST para gestão financeira e de seguros. Cobre módulos de compliance bancário,
+    comissões, corretoras, remuneração de unidades e usuários.
+  annotations:
+    bitbucket.org/repo-url: https://bitbucket.org/syscorr/microservice-financeiro
+  tags:
+    - rest
+    - openapi
+    - financial
+    - insurance
+spec:
+  type: openapi
+  lifecycle: Homolog
+  owner: group:default/lojacorr
+  system: sistema-financeiro
+  definition:
+    $text: http://localhost:8000/api/schema/
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: postgresql-financeiro
+  title: PostgreSQL - Financeiro
+  description: Banco de dados relacional principal do microservice-financeiro (PostgreSQL 13).
+  tags:
+    - postgresql
+    - database
+spec:
+  type: database
+  owner: group:default/lojacorr
+  system: sistema-financeiro
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: mongodb-financeiro
+  title: MongoDB - Financeiro
+  description: Banco de dados não-relacional usado para logs e histórico de atividades.
+  tags:
+    - mongodb
+    - database
+    - logs
+spec:
+  type: database
+  owner: group:default/lojacorr
+  system: sistema-financeiro
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: redis-financeiro
+  title: Redis - Financeiro
+  description: Cache, sessões e channel layer para WebSocket (Django Channels).
+  tags:
+    - redis
+    - cache
+    - websocket
+spec:
+  type: database
+  owner: group:default/lojacorr
+  system: sistema-financeiro
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: kafka-financeiro
+  title: Kafka - Financeiro
+  description: Message broker para processamento de eventos financeiros em streaming.
+  tags:
+    - kafka
+    - messaging
+    - event-streaming
+spec:
+  type: message-queue
+  owner: group:default/lojacorr
+  system: sistema-financeiro
